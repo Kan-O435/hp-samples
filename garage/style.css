@@ -1,0 +1,41 @@
+/* レイアウト: PCは本文+追従する連絡先の2カラム */
+:root{--bg:#f2f4f7;--panel:#fff;--ink:#14213d;--sub:#4a5672;--line:#c4ccda;--primary:#14213d;--on-primary:#fff;--accent:#f77f00;--on-accent:#14213d;--radius:4px;
+--font-en:'Barlow Condensed',sans-serif;--font-head:'Barlow Condensed','Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif;--font-body:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif;--ratio:3/2}
+.hero{background:linear-gradient(115deg,#14213d 0 70%,#1d3461 70%);color:#fff;padding-block:40px 80px;overflow:visible}
+.hero h1{font-size:clamp(32px,7vw,56px)}
+.hero .btn{--primary:#f77f00;--on-primary:#14213d;--accent:#fff}
+.hero__art{margin-top:24px}
+.main>.section{padding-block:48px}
+.cards{display:grid;gap:20px}
+.cards h3{margin:12px 0 4px;font-size:20px}
+.bars{display:grid;gap:14px;margin:0}
+.bar{display:grid;grid-template-columns:7em 1fr 3em;gap:10px;align-items:center}
+.bar dt,.bar dd{margin:0}
+.bar i{display:block;height:18px;width:var(--v);background:linear-gradient(90deg,var(--primary),var(--accent));transform-origin:left}
+.reveal.is-in i{animation:grow 1.2s ease backwards}
+@keyframes grow{from{transform:scaleX(0)}}
+.flow{counter-reset:step}
+.flow li{counter-increment:step;position:relative;padding:0 0 24px 56px;border-left:0}
+.flow li::before{content:counter(step);position:absolute;left:0;top:0;width:38px;height:38px;display:grid;place-items:center;background:var(--primary);color:#fff;font-family:var(--font-en);font-size:20px}
+details{border-bottom:1px solid var(--line)}
+summary{padding:14px 0;cursor:pointer;font-weight:700}
+.side{background:var(--panel);border-top:6px solid var(--accent);padding:24px;margin-block:0 48px}
+.side .tel a{display:inline-block;min-height:44px;text-decoration:none}
+.side .tel{font-family:var(--font-en);font-size:36px;line-height:1.2;margin:0}
+@media (min-width:600px){.cards{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){
+  .hero .wrap{display:grid;grid-template-columns:5fr 6fr;gap:40px;align-items:center}
+  .hero__art{margin:0 0 -130px;position:relative;z-index:2}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;align-items:start;padding-top:96px}
+  .main>.section .wrap{width:100%}
+  .side{position:sticky;top:96px}
+}
+
+.main .decor--tr{top:-24px;right:-2%;width:clamp(90px,14vw,150px);opacity:.18}
+
+.note{margin:16px 0 0;font-size:14px;color:var(--sub)}
+
+/* 見出しの左に帯。動くのは表とグラフだけ */
+.head h2{border-left:6px solid var(--accent);padding-left:14px}
+.reveal.is-in{animation:none}
+.table-wrap.reveal.is-in,.bars.reveal.is-in{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0) * 90ms)}

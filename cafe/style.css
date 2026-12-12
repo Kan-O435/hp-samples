@@ -1,0 +1,40 @@
+/* レイアウト: 全幅の第一画面、大小のタイル、段組みの品書き */
+:root{--bg:#f7f7f2;--panel:#fff;--ink:#14302f;--sub:#48625f;--line:#cbd8d4;--primary:#12403f;--on-primary:#fff;--accent:#f4d35e;--on-accent:#14302f;--radius:14px;
+--font-en:'Fraunces',serif;--font-head:'Fraunces','Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;--font-body:'Zen Maru Gothic','Hiragino Kaku Gothic ProN',sans-serif}
+.hero{position:relative;background:#1d5553;color:#fff}
+.hero>img{width:100%;height:300px;object-fit:cover;object-position:85% center}
+.hero__copy{padding:28px 0 56px}
+.hero h1{font-size:clamp(34px,8vw,64px)}
+.hero .btn{--primary:#f4d35e;--on-primary:#14302f;--accent:#fff}
+.tiles{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+.tiles li:first-child{grid-column:span 2}
+.tiles li:first-child .zoom img{aspect-ratio:3/2}
+.tiles li:last-child{grid-column:span 2}
+.tiles li:last-child .zoom img{aspect-ratio:2/1}
+.tiles h3{font-size:17px;margin:10px 0 0}
+.tiles p{margin:0;color:var(--sub);font-size:14px}
+.board{background:#12403f;color:#fff;--line:#ffffff40}
+.board .head__en{color:var(--accent)}
+.columns{column-count:1;column-gap:56px}
+.columns>div{break-inside:avoid;margin-bottom:32px}
+.room img{width:100%;max-height:min(70vh,560px);border-radius:200px 200px 14px 14px;aspect-ratio:4/5;object-fit:cover;filter:sepia(.2)}
+.room .wrap{display:grid;gap:32px}
+.room .wrap>div{order:-1}
+@media (min-width:600px){.tiles{grid-template-columns:repeat(4,1fr)}.tiles li:first-child{grid-column:span 2;grid-row:span 2}.tiles li:first-child .zoom img{aspect-ratio:1}.tiles li:last-child{grid-column:span 2}.tiles li:last-child .zoom img{aspect-ratio:2/1}.columns{column-count:2}}
+@media (min-width:900px){
+  .hero>img{position:absolute;inset:0;height:100%}
+  .hero__copy{position:relative;min-height:560px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:64px}
+  .hero__copy>*{max-width:520px}
+  .room .wrap{grid-template-columns:5fr 7fr;gap:72px;align-items:center}
+  .room .wrap>div{order:0}
+  .room img{max-height:none}
+  .columns{column-count:3}
+}
+
+.board p:last-child{margin-top:28px}
+
+/* 見出しの前に豆の絵。動くのはタイルだけ */
+.head{display:flex;align-items:center;gap:14px}
+.head::before{content:"";flex:none;width:44px;height:44px;background:url(img/bean.svg) center/contain no-repeat}
+.reveal.is-in{animation:none}
+.tiles li.reveal.is-in{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0) * 90ms)}
