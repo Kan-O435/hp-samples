@@ -26,7 +26,7 @@
 <a class="skip" href="#main">本文へ移動</a>
 <header class="header"><div class="wrap">
   <a class="brand" href="#top"><img src="assets/img/favicon.svg" alt="" width="28" height="28">Web制作ポートフォリオ</a>
-  <nav aria-label="ページ内メニュー"><ul><li><a href="#works">制作見本</a></li><li><a href="#services">制作できる内容</a></li><li><a href="#contact">ご相談</a></li></ul></nav>
+  <nav aria-label="ページ内メニュー"><ul><li><a href="#works">制作見本</a></li><li><a href="#about">制作者</a></li><li><a href="#flow">制作の流れ</a></li><li><a href="#contact">ご相談</a></li></ul></nav>
 </div></header>
 <main id="main">
 <section class="hero" id="top">
@@ -79,39 +79,57 @@
     </ul>
   </div>
 </section>
-<section class="section tint" id="services">
+<section class="section tint" id="about">
   <div class="wrap">
-    <h2>制作できる内容</h2>
+    <h2>制作者について</h2>
+    <p class="lead">個人でWebサイトの制作をしています。小さなお店や事業者のホームページを、スマートフォンで見やすく、必要な情報がすぐ見つかる形で作ります。</p>
+    <p class="notice notice--soft">ここにある3つのサイトは、実在しない店舗を題材にした自主制作のサンプルです。受注実績ではありません。</p>
     <div class="cols">
       <div>
-        <h3>作るもの</h3>
+        <h3>使っている技術</h3>
         <ul>
-          <li>1ページのホームページ(スマートフォン・パソコン対応)</li>
-          <li>料金表・メニュー表・営業案内</li>
-          <li>問い合わせフォーム(送信の仕組みは、別途ご相談)</li>
-          <li>写真の入れ替え・文章の整理</li>
+          <li>HTML / CSS / JavaScript(フレームワークを使わず、手で書いています)</li>
+          <li>メディアクエリによる、スマートフォン・タブレット・パソコン対応</li>
+          <li>見出し・ラベル・キーボード操作など、基本的なアクセシビリティへの配慮</li>
+          <li>GitHub と GitHub Pages での公開</li>
         </ul>
       </div>
       <div>
-        <h3>対応できる業種の例</h3>
+        <h3>対応できる範囲</h3>
         <ul>
-          <li>美容室・サロン</li>
-          <li>飲食店・喫茶店</li>
-          <li>自動車整備・修理</li>
-          <li>そのほか、地域のお店・小さな事業者</li>
+          <li>1ページのホームページ(スマートフォン対応)</li>
+          <li>料金表・メニュー表・営業案内のページ</li>
+          <li>問い合わせへの導線(電話・予約サイトへのリンク、フォームの画面)</li>
+          <li>お店の写真・文章を入れ替えての制作</li>
         </ul>
       </div>
     </div>
+    <p class="fine">フォームのデータを受け取る仕組み(サーバー側の処理)や、会員機能・ネット販売などは、このサンプルには含めていません。ご要望の内容を伺って、対応できるかをお伝えします。</p>
+  </div>
+</section>
+<section class="section" id="flow">
+  <div class="wrap">
+    <h2>制作の流れ</h2>
+    <ol class="steps">
+      <li><strong>ご相談・ヒアリング</strong><span>お店の特徴、載せたい内容(メニュー・料金・営業時間など)、使いたい写真を伺います。</span></li>
+      <li><strong>内容・デザインの確認</strong><span>載せる項目と、ページの構成・色の方向性をお伝えして、確認していただきます。</span></li>
+      <li><strong>制作</strong><span>確認した内容をもとに、スマートフォンとパソコンの両方で見やすいページを作ります。</span></li>
+      <li><strong>確認・修正</strong><span>出来上がりを見ていただき、直したいところを修正します。修正の回数や範囲は、事前に決めておきます。</span></li>
+      <li><strong>納品</strong><span>データをお渡しします。公開の方法は、ご希望に合わせてご案内します。</span></li>
+    </ol>
   </div>
 </section>
 <section class="section" id="contact">
   <div class="wrap">
     <h2>ご相談について</h2>
     <p class="lead">ご依頼や見積もりのご相談は、この見本をご覧いただいた依頼サイト(クラウドワークスなど)のメッセージからお願いします。お店の写真・料金・営業時間・お店のこだわりを教えていただければ、それに合わせて作ります。</p>
+    <ul class="profiles" id="profile-links" aria-label="依頼サイトのプロフィール"></ul>
     <p class="fine">写真は、お店で撮影したものを優先して使います。実際にご依頼いただく場合は、資格・認証・料金などを確認してから掲載します。</p>
   </div>
 </section>
 </main>
 <footer class="footer"><p>&copy; 2026 Webサイト制作ポートフォリオ(自主制作・架空の店舗を題材にしています)</p></footer>
+<script src="assets/js/profile-links.js"></script>
+<script src="assets/js/portfolio.js" defer></script>
 </body>
 </html>
