@@ -14,10 +14,6 @@
 .styles img{filter:saturate(.75)}
 .styles .zoom:hover img{filter:saturate(1.15)}
 .price{display:grid;gap:40px}
-.staff{display:grid;grid-template-columns:88px 1fr;gap:20px;align-items:center;border-top:1px solid var(--line);padding-top:24px;margin-top:40px}
-.staff img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:center 30%}
-.staff h3{font-size:18px;margin:0 0 4px}
-.staff p{margin:0}
 .book{background:linear-gradient(135deg,#2f4a40,#47685a);color:#fff;text-align:center}
 .book .btn{--primary:#fff;--on-primary:#22302b}
 @media (min-width:600px){.styles{grid-template-columns:repeat(4,1fr)}.styles li:first-child{grid-row:span 2}.styles li:first-child .zoom,.styles li:first-child .zoom img{height:100%;aspect-ratio:auto}}
@@ -55,3 +51,43 @@ details p{margin:0 0 16px}
 /* 見出しは文字だけ。動くのは画像だけ */
 .reveal.is-in{animation:none}
 img.reveal.is-in,.styles li.reveal.is-in{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0) * 90ms)}
+
+/* ファーストビューの案内 */
+.btn--lg{min-height:56px;padding:12px 32px;font-size:17px}
+.hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:28px 0 0}
+.textlink{font-weight:700;text-underline-offset:6px;padding-block:12px}
+.hero__points{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:14px;color:var(--sub)}
+.hero__points li::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--accent);vertical-align:.12em}
+
+/* 切る前の3つの流れ */
+.points{display:grid;gap:0;margin-top:24px;counter-reset:p}
+.points li{display:grid;grid-template-columns:5.5em 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.points li:last-child{border-bottom:1px solid var(--line)}
+.points strong{font-family:var(--font-head);font-size:20px;color:var(--primary)}
+.points span{color:var(--sub)}
+
+/* 料金表: 3列(メニュー / 所要時間 / 料金)。スマホでは時間を小さく */
+.price th[scope="col"]{font-size:12px;color:var(--sub);font-weight:700;padding-block:8px}
+.price td.min,.price th.min{text-align:right;white-space:nowrap;font-size:13px;color:var(--sub)}
+.price td:last-child,.price th:last-child{text-align:right}
+.price caption{padding-bottom:4px}
+.notes{margin-top:28px;display:grid;gap:4px;color:var(--sub)}
+.notes li::before{content:"※";margin-right:4px}
+.book .sample-note{display:block}
+
+/* スタッフ: 写真がなくても崩れない */
+.staff{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:start;border-top:1px solid var(--line);padding-top:28px;margin-top:40px}
+.staff__photo{width:96px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--line)}
+.staff__photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.staff h3{font-size:22px;margin:0 0 8px}
+.staff__role{margin:0;color:var(--sub)}
+.staff__list{display:grid;gap:6px;margin:0 0 12px}
+.staff__list div{display:grid;grid-template-columns:5.5em 1fr;gap:10px}
+.staff__list dt{font-weight:700;font-size:14px}
+.staff__list dd{margin:0}
+@media (min-width:900px){.staff{grid-template-columns:140px 1fr;gap:32px}.staff__photo{width:140px}.price td.min{font-size:14px}}
+@media (max-width:420px){.price th,.price td{padding-inline:4px;font-size:15px}.price td.min{font-size:12px}}
+
+.time div{position:relative}
+.time dt::after{content:"";display:block;width:2px;height:0}
+@media (min-width:900px){.time div{grid-template-columns:8em 1fr}}
