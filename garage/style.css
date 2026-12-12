@@ -8,19 +8,12 @@
 .main>.section{padding-block:48px}
 .cards{display:grid;gap:20px}
 .cards h3{margin:12px 0 4px;font-size:20px}
-.bars{display:grid;gap:14px;margin:0}
-.bar{display:grid;grid-template-columns:7em 1fr 3em;gap:10px;align-items:center}
-.bar dt,.bar dd{margin:0}
-.bar i{display:block;height:18px;width:var(--v);background:linear-gradient(90deg,var(--primary),var(--accent));transform-origin:left}
-.reveal.is-in i{animation:grow 1.2s ease backwards}
-@keyframes grow{from{transform:scaleX(0)}}
 .flow{counter-reset:step}
 .flow li{counter-increment:step;position:relative;padding:0 0 24px 56px;border-left:0}
 .flow li::before{content:counter(step);position:absolute;left:0;top:0;width:38px;height:38px;display:grid;place-items:center;background:var(--primary);color:#fff;font-family:var(--font-en);font-size:20px}
 details{border-bottom:1px solid var(--line)}
 summary{padding:14px 0;cursor:pointer;font-weight:700}
 .side{background:var(--panel);border-top:6px solid var(--accent);padding:24px;margin-block:0 48px}
-.side .tel a{display:inline-block;min-height:44px;text-decoration:none}
 .side .tel{font-family:var(--font-en);font-size:36px;line-height:1.2;margin:0}
 @media (min-width:600px){.cards{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:900px){
@@ -38,4 +31,70 @@ summary{padding:14px 0;cursor:pointer;font-weight:700}
 /* 見出しの左に帯。動くのは表とグラフだけ */
 .head h2{border-left:6px solid var(--accent);padding-left:14px}
 .reveal.is-in{animation:none}
-.table-wrap.reveal.is-in,.bars.reveal.is-in{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0) * 90ms)}
+.table-wrap.reveal.is-in{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0) * 90ms)}
+
+/* 外側の .wrap と内側の .wrap が重ならないようにする(スマホの余分な左右余白を防ぐ) */
+.main>.section>.wrap{width:100%}
+.layout{padding-bottom:0}
+
+/* ファーストビュー */
+.btn--lg{min-height:56px;padding:12px 28px;font-size:17px}
+.hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin:24px 0 0}
+.textlink{font-weight:700;text-underline-offset:6px;padding-block:12px;display:inline-block}
+.hero .textlink{color:#fff}
+.hero__points{display:grid;gap:6px;margin-top:20px;font-size:14px}
+.hero__points li::before{content:"✓";margin-right:8px;color:var(--accent);font-weight:700}
+
+/* できること */
+.bullets{display:grid;gap:2px;margin:8px 0 4px;font-size:14px;color:var(--sub)}
+.bullets li{display:block}
+.bullets li::before{content:"・"}
+.cards>li{display:flex;flex-direction:column}
+.cards .textlink{margin-top:auto;font-size:14px}
+.cars{margin-top:36px;padding:20px;background:var(--panel);border-left:6px solid var(--accent)}
+.cars h3{margin:0 0 12px;font-size:18px}
+
+/* 料金表 */
+.table-wrap th[scope="col"]{font-size:13px;color:var(--sub);font-weight:700;white-space:nowrap}
+.price-table td:last-child{text-align:left}
+#price td:last-child,#price th:last-child{text-align:left;white-space:normal}
+#price td:nth-child(2){text-align:right;white-space:nowrap;font-weight:700}
+.callout{margin:20px 0 0;padding:14px 16px;background:#fff3e0;border-left:6px solid var(--accent);font-size:15px}
+.callout strong{display:block}
+
+/* 流れ: 見積もりのあとに作業、を目立たせる */
+.flow__key{margin-left:-8px;padding:10px 12px 24px 64px!important;background:#fff3e0}
+.flow__key::before{left:8px!important;top:10px!important;background:var(--accent)!important;color:var(--on-accent)!important}
+.sub{font-size:20px;margin:36px 0 8px}
+
+/* 資格と保険(見本の欄) */
+.trust dd{margin:0}
+.trust .fine{color:var(--sub)}
+.form-status{min-height:1.9em;margin:0;font-weight:700}
+.form-status:empty{display:none}
+
+/* 連絡先の欄: PCでは追従、スマホでは本文の最後 */
+.side__title{margin:0 0 4px;font-weight:700}
+.side .tel{font-size:38px}
+.side .btn{width:100%;margin-top:4px}
+
+/* スマホ: 画面の下に固定する相談ボタン(本文を隠さないよう下に余白を足す) */
+.fixbar{position:fixed;inset:auto 0 0 0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#ffffffee;backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.fixbar{transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+.fixbar.is-on{transform:none;visibility:visible}
+.fixbar .btn{width:100%;--primary:#f77f00;--on-primary:#14213d;--accent:#14213d;--on-accent:#fff}
+body{padding-bottom:84px}
+@media (prefers-reduced-motion:reduce){.fixbar{transition:none}}
+@media (min-width:900px){.fixbar{display:none}body{padding-bottom:0}}
+
+/* 料金表: スマホでは1件ずつ縦に並べ、横にずらさず読める */
+@media (max-width:599px){
+  #price thead{position:absolute;left:-9999px}
+  #price table,#price tbody,#price tr{display:block}
+  #price tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  #price th,#price td{display:block;padding:0;border:0}
+  #price th[scope="row"]{font-weight:700}
+  #price td:nth-child(2){text-align:right;font-size:18px}
+  #price td:last-child{grid-column:1/-1;font-size:13px;color:var(--sub)}
+  #price td:last-child::before{content:"追加になる費用: ";font-weight:700}
+}

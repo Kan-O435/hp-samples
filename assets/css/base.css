@@ -9,6 +9,14 @@ p{margin:0 0 1em}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .nw{display:inline-block}
+.skip{position:absolute;left:8px;top:-60px;z-index:50;padding:10px 16px;background:#fff;color:#111;font-weight:700;border:2px solid #111}
+.skip:focus{top:8px}
+.sample-note{margin:12px 0 0;font-size:14px}
+.sample-note:empty{display:none}
+.field-error{display:block;color:#b3261e;font-size:13px;font-weight:700}
+.field-error:empty{display:none}
+input[aria-invalid],select[aria-invalid],textarea[aria-invalid]{border-color:#b3261e}
+.fine{font-size:13px;line-height:1.7}
 .wrap{width:min(1160px,100% - 32px);margin-inline:auto}
 .section{position:relative;padding-block:64px;overflow:clip}
 .section>.wrap{position:relative;z-index:1}
@@ -85,13 +93,11 @@ label{display:grid;gap:4px;font-weight:700;font-size:14px}
 input[type="text"],input[type="tel"],input[type="email"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-bottom:3px solid var(--line);background:#fff;color:#1c1c1c;font:inherit;font-weight:400;transition:border-color .25s}
 input:focus,select:focus,textarea:focus{border-color:var(--primary)}
 input[required]{border-left:4px solid var(--accent)}
-input[type="email"]:user-invalid,input[type="tel"]:user-invalid{border-color:#b3261e}
 
 .info{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;margin:0}
 .info dt{font-weight:700}
 .info dd{margin:0}
-.info a[href^="tel:"]{text-decoration:none;font-weight:700;padding-block:10px}
-.info a[href^="tel:"]:hover{text-decoration:underline}
+.tel-sample{font-weight:700;font-variant-numeric:tabular-nums}
 .footer{padding:40px 16px;text-align:center;font-size:13px}
 .footer p{margin:4px 0}
 
@@ -104,3 +110,8 @@ input[type="email"]:user-invalid,input[type="tel"]:user-invalid{border-color:#b3
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* 狭い画面: ヘッダーのロゴとボタンを折り返さない */
+.btn--small{white-space:nowrap}
+.logo{white-space:nowrap}
+@media (max-width:359px){.header .wrap{gap:8px}.logo{font-size:15px;gap:6px}.btn--small{padding-inline:10px;font-size:13px}}

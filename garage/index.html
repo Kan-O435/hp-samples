@@ -2,38 +2,37 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>整備工場の見本サイト みほんモータース</title>
-<meta name="claude:search" content="架空の自動車整備工場の見本ホームページ。対応できる作業、料金の表、作業内訳のグラフ、依頼の流れ、相談フォームを2カラムで載せた1ページサイト。">
+<title>みほんモータース | 架空の自動車整備工場の制作見本</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="架空の自動車整備工場を題材にした制作見本です。">
+<meta name="description" content="架空の自動車整備工場を題材にした、Webサイト制作の自主制作見本です。作業前の説明と見積もりをテーマに、料金・資格欄・依頼の流れ・問い合わせフォームを載せた1ページサイト。">
 
 <meta name="theme-color" content="#14213d">
 <link rel="canonical" href="https://kan-o435.github.io/hp-samples/garage/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="みほんモータース(見本)">
-<meta property="og:description" content="架空の自動車整備工場を題材にした制作見本です。">
+<meta property="og:description" content="架空の自動車整備工場を題材にした、Webサイト制作の自主制作見本です。">
 <meta property="og:url" content="https://kan-o435.github.io/hp-samples/garage/">
 <meta property="og:image" content="https://kan-o435.github.io/hp-samples/garage/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "みほんモータース", "description": "架空の自動車整備工場を題材にした制作見本です。", "url": "https://kan-o435.github.io/hp-samples/garage/", "image": "https://kan-o435.github.io/hp-samples/garage/img/og.png", "address": {"@type": "PostalAddress", "addressRegion": "見本県", "addressLocality": "見本市", "streetAddress": "見本町7-8", "addressCountry": "JP"}, "openingHours": "Mo-Sa 09:00-18:00"}</script>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=arrow_forward,close,menu,zoom_in&display=block" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<p class="sample">架空の工場を使った制作見本です(画像はイメージイラスト、数値は架空)</p>
+<a class="skip" href="#top">本文へ移動</a>
+<p class="sample">架空の工場を使った制作見本です(画像はイメージイラスト。電話・送信はできません)</p>
 <header class="header"><div class="wrap">
   <a class="logo" href="#top"><img src="img/favicon.svg" alt="" width="32" height="32">みほんモータース</a>
-  <a class="btn btn--small header-cta" href="tel:0000000000" aria-label="電話をかける"><span>電話</span></a>
+  <a class="btn btn--small header-cta" href="#contact"><span>相談する</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-label="メニューを開く"><span class="icon" aria-hidden="true">menu</span></button>
   <nav class="nav" aria-label="ページ内メニュー"><ul>
-    <li><a href="#service">できること</a></li><li><a href="#price">料金</a></li><li><a href="#flow">流れ</a></li><li><a href="#contact">問い合わせ</a></li>
+    <li><a href="#service">できること</a></li><li><a href="#price">料金</a></li><li><a href="#flow">流れ</a></li><li><a href="#trust">資格と保険</a></li><li><a href="#contact">問い合わせ</a></li>
   </ul></nav>
 </div></header>
 <main id="top">
@@ -42,7 +41,8 @@
     <div>
       <h1><span class="nw">車検も故障も、</span><span class="nw">まず見て説明。</span></h1>
       <p>作業の前に、必要な内容と費用を書面でお伝えします。見本市とその周辺の車に対応します。</p>
-      <a class="btn" href="#contact"><span>問い合わせる</span><span class="icon" aria-hidden="true">arrow_forward</span></a>
+      <p class="hero__cta"><a class="btn btn--lg" href="#contact"><span>見積もりを相談する</span><span class="icon" aria-hidden="true">arrow_forward</span></a><a class="textlink" href="#price">料金を見る</a></p>
+      <ul class="hero__points"><li>作業の前に、書面で見積もり</li><li>ご了承をいただくまで着手しません</li><li>交換した部品は、お見せします</li></ul>
     </div>
     <div class="hero__art"><img src="img/hero.svg" alt="乗用車のイラスト" width="900" height="640" fetchpriority="high"></div>
   </div>
@@ -53,44 +53,30 @@
   <div class="wrap">
     <header class="head reveal"><h2>できること</h2></header>
     <ul class="cards">
-      <li class="reveal"><button type="button" class="zoom" data-lightbox data-caption="車検"><img src="img/work1.svg" alt="点検中の車のイラスト" loading="lazy" width="900" height="640"><span class="icon" aria-hidden="true">zoom_in</span></button><h3>車検</h3><p>点検から書類まで引き受けます。</p></li>
-      <li class="reveal" style="--i:1"><button type="button" class="zoom" data-lightbox data-caption="タイヤ交換"><img src="img/work2.svg" alt="タイヤのイラスト" loading="lazy" width="900" height="640"><span class="icon" aria-hidden="true">zoom_in</span></button><h3>タイヤ交換</h3><p>持ち込みにも対応します。</p></li>
-      <li class="reveal" style="--i:2"><button type="button" class="zoom" data-lightbox data-caption="故障の修理"><img src="img/work3.svg" alt="工具のイラスト" loading="lazy" width="900" height="640"><span class="icon" aria-hidden="true">zoom_in</span></button><h3>故障の修理</h3><p>異音や警告灯もご相談ください。</p></li>
+      <li class="reveal"><button type="button" class="zoom" data-lightbox data-caption="車検"><img src="img/work1.svg" alt="点検中の車のイラスト" loading="lazy" width="900" height="640"><span class="icon" aria-hidden="true">zoom_in</span></button><h3>車検</h3><p>点検から書類まで引き受けます。</p><ul class="bullets"><li>点検は30分ほど</li><li>見積もりのあとに作業</li></ul><a class="textlink" href="#contact" data-fill="#f-kind=車検">車検について相談する</a></li>
+      <li class="reveal" style="--i:1"><button type="button" class="zoom" data-lightbox data-caption="タイヤ交換"><img src="img/work2.svg" alt="タイヤのイラスト" loading="lazy" width="900" height="640"><span class="icon" aria-hidden="true">zoom_in</span></button><h3>タイヤ交換</h3><p>持ち込みにも対応します。</p><ul class="bullets"><li>4本で約60分</li><li>夏用・冬用の入れ替えも</li></ul><a class="textlink" href="#contact" data-fill="#f-kind=タイヤ">タイヤについて相談する</a></li>
+      <li class="reveal" style="--i:2"><button type="button" class="zoom" data-lightbox data-caption="故障の修理"><img src="img/work3.svg" alt="工具のイラスト" loading="lazy" width="900" height="640"><span class="icon" aria-hidden="true">zoom_in</span></button><h3>故障の修理</h3><p>異音や警告灯もご相談ください。</p><ul class="bullets"><li>原因の説明から</li><li>修理の前に費用をお伝え</li></ul><a class="textlink" href="#contact" data-fill="#f-kind=修理">故障について相談する</a></li>
     </ul>
-  </div>
-</section>
-<section class="section" id="trust">
-  <div class="wrap">
-    <header class="head reveal"><h2>資格と保険</h2></header>
-    <dl class="info reveal">
-      <dt>工場の区分</dt><dd>認証工場(見本の表記)</dd>
-      <dt>整備士</dt><dd>国家資格をもつ整備士が担当(見本の表記)</dd>
-      <dt>保険</dt><dd>作業中の損害に対応する保険に加入(見本の表記)</dd>
-      <dt>対応車種</dt><dd>国産の乗用車・軽自動車</dd>
-    </dl>
-    <p class="note">実案件では、資格・認証・番号を事業者に確認してから載せます。</p>
+    <div class="cars reveal">
+      <h3>対応できる車(見本の記載)</h3>
+      <dl class="info">
+        <dt>対応する</dt><dd>国産の乗用車・軽自動車・ミニバン</dd>
+        <dt>相談のうえ</dt><dd>ハイブリッド車・輸入車(車種により、お受けできない作業があります)</dd>
+        <dt>対応しない</dt><dd>大型トラック・バス</dd>
+      </dl>
+    </div>
   </div>
 </section>
 <section class="section" id="price">
   <div class="wrap">
-    <header class="head reveal"><h2>料金の目安(税込)</h2></header>
-    <div class="table-wrap reveal"><table><tbody>
-      <tr><th scope="row">車検の基本料(軽自動車)</th><td>¥22,000から</td></tr>
-      <tr><th scope="row">オイル交換</th><td>¥3,300から</td></tr>
-      <tr><th scope="row">タイヤ交換(4本)</th><td>¥4,400から</td></tr>
+    <header class="head reveal"><h2>料金の目安(税込・見本)</h2></header>
+    <div class="table-wrap reveal"><table><thead><tr><th scope="col">作業</th><th scope="col">基本料金</th><th scope="col">追加になる主な費用</th></tr></thead><tbody>
+      <tr><th scope="row">車検の基本料(軽自動車)</th><td>¥22,000から</td><td>法定費用、交換する部品代</td></tr>
+      <tr><th scope="row">オイル交換</th><td>¥3,300から</td><td>オイルの種類、フィルター代</td></tr>
+      <tr><th scope="row">タイヤ交換(4本)</th><td>¥4,400から</td><td>タイヤ代、バルブ交換、廃タイヤ処分</td></tr>
     </tbody></table></div>
-    <p>法定費用と部品代は別にかかります。</p>
-  </div>
-</section>
-<section class="section">
-  <div class="wrap">
-    <header class="head reveal"><h2>ご依頼の内訳(架空の数値)</h2></header>
-    <dl class="bars reveal">
-      <div class="bar"><dt>車検</dt><dd><i style="--v:45%"></i></dd><dd>45%</dd></div>
-      <div class="bar"><dt>修理</dt><dd><i style="--v:25%"></i></dd><dd>25%</dd></div>
-      <div class="bar"><dt>タイヤ</dt><dd><i style="--v:18%"></i></dd><dd>18%</dd></div>
-      <div class="bar"><dt>そのほか</dt><dd><i style="--v:12%"></i></dd><dd>12%</dd></div>
-    </dl>
+    <p class="callout reveal"><strong>ご注意</strong> 表示は見本の基本料金です。法定費用(税金・保険料・印紙代)と部品代は別にかかります。点検のあと、総額を書面でお伝えします。</p>
+    <p class="fine">実案件では、作業ごとの詳細(含まれる点検項目、所要日数)をここに載せます。</p>
   </div>
 </section>
 <section class="section" id="flow">
@@ -99,38 +85,56 @@
     <ol class="flow reveal">
       <li><strong>相談</strong><br>電話かフォームで症状を伺います。返信は1営業日以内を目安にします。</li>
       <li><strong>点検と見積もり</strong><br>車を見て、費用と日数をお伝えします。点検は30分ほどです。</li>
-      <li><strong>作業</strong><br>ご了承をいただいてから始めます。</li>
-      <li><strong>お引き渡し</strong><br>交換した部品を確認していただきます。</li>
+      <li class="flow__key"><strong>ご了承</strong><br>見積もりに納得いただいてから、作業を始めます。断っても費用はかかりません(見本の記載)。</li>
+      <li><strong>作業とお引き渡し</strong><br>交換した部品を、見ていただいてからお返しします。</li>
     </ol>
-    <details class="reveal"><summary>代車はありますか</summary><p>あります。台数に限りがあるため、予約のときにお伝えください。</p></details>
+    <h3 class="sub">はじめての方へ</h3>
+    <details class="reveal"><summary>代車はありますか</summary><p>あります。台数に限りがあるため、ご相談のときにお伝えください。</p></details>
     <details class="reveal"><summary>見積もりだけでもよいですか</summary><p>かまいません。作業はご了承をいただいてから始めます。</p></details>
+    <details class="reveal"><summary>他店で買ったタイヤを持ち込めますか</summary><p>お受けします。取り付け料金は、タイヤ交換の基本料金のとおりです。</p></details>
+    <details class="reveal"><summary>支払いはいつ、どう行いますか</summary><p>お引き渡しのときに、現金かカードでお支払いください。</p></details>
+  </div>
+</section>
+<section class="section" id="trust">
+  <div class="wrap">
+    <header class="head reveal"><h2>資格と保険</h2></header>
+    <p class="callout reveal"><strong>この欄は見本です</strong> 下の内容は架空で、実在の認証・資格・保険ではありません。</p>
+    <dl class="info trust reveal">
+      <dt>工場の区分</dt><dd>【見本】認証工場<br><span class="fine">実案件: 確認した区分と認証番号を載せます</span></dd>
+      <dt>整備士</dt><dd>【見本】国家資格をもつ整備士が担当<br><span class="fine">実案件: 資格名と人数を、確認してから載せます</span></dd>
+      <dt>保険</dt><dd>【見本】作業中の損害に対応する保険に加入<br><span class="fine">実案件: 保険の種類を、証書で確認してから載せます</span></dd>
+    </dl>
   </div>
 </section>
 <section class="section" id="contact">
   <div class="wrap">
     <header class="head reveal"><h2>問い合わせ</h2></header>
-    <form data-sample>
-      <label for="f-name">お名前<input id="f-name" type="text" autocomplete="name" required></label>
-      <label for="f-tel">電話番号<input id="f-tel" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9\-\s]{10,13}" title="数字とハイフンで、10〜11桁を入力してください" required></label>
-      <label for="f-mail">メールアドレス<input id="f-mail" type="email" autocomplete="email"></label>
-      <label for="f-kind">内容<select id="f-kind"><option>車検</option><option>修理</option><option>タイヤ</option><option>そのほか</option></select></label>
-      <label for="f-body">車種と症状<textarea id="f-body" rows="4"></textarea></label>
-      <button class="btn" type="submit"><span>内容を送る(見本)</span><span class="icon" aria-hidden="true">arrow_forward</span></button>
-      <p role="status"></p>
+    <p class="callout reveal"><strong>これは見本のフォームです</strong> 入力の確認はしますが、内容は送信されません。</p>
+    <form data-sample method="dialog" aria-describedby="f-note">
+      <label for="f-name">お名前(必須)<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+      <label for="f-tel">電話番号(必須)<input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" pattern="0[0-9]{9,10}|0[0-9]{1,4}-[0-9]{1,4}-[0-9]{3,4}" data-digits="10,11" placeholder="例: 090-0000-0000" title="数字とハイフンで、10桁か11桁の電話番号を入力してください" required></label>
+      <label for="f-mail">メールアドレス<input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="例: name@example.jp" title="メールアドレスの形式で入力してください"></label>
+      <label for="f-kind">内容<select id="f-kind" name="kind"><option>車検</option><option>修理</option><option>タイヤ</option><option>そのほか</option></select></label>
+      <label for="f-body">車種と症状(必須)<textarea id="f-body" name="message" rows="4" required placeholder="例: 軽自動車。走り出すときに、前のほうから音がする"></textarea></label>
+      <button class="btn btn--lg" type="submit"><span>入力内容を確認する(見本)</span><span class="icon" aria-hidden="true">arrow_forward</span></button>
+      <p id="f-note" class="fine">実際の問い合わせ窓口を設定すると、送信できるようになります。</p>
+      <p role="status" aria-live="polite" class="form-status"></p>
     </form>
   </div>
 </section>
 </div>
-<aside class="side" aria-label="電話と営業時間">
-  <p><strong>お電話でのご相談</strong></p>
-  <p class="tel"><a href="tel:0000000000">00-0000-0000</a></p>
-  <p>(架空の番号)</p>
-  <dl class="info"><dt>受付</dt><dd>9:00〜18:00</dd><dt>定休</dt><dd>日曜・祝日</dd><dt>住所</dt><dd>見本県見本市見本町7-8</dd></dl>
+<aside class="side" aria-label="連絡先と営業時間">
+  <p class="side__title">お電話でのご相談</p>
+  <p class="tel tel-sample">00-0000-0000</p>
+  <p class="fine">(架空の番号。見本のため発信はできません)</p>
+  <dl class="info"><dt>受付</dt><dd>9:00〜18:00</dd><dt>定休</dt><dd>日曜・祝日</dd><dt>住所</dt><dd>見本県見本市見本町7-8(架空)</dd></dl>
+  <p><a class="btn" href="#contact"><span>フォームで相談する</span><span class="icon" aria-hidden="true">arrow_forward</span></a></p>
 </aside>
 </div>
 </main>
 <footer class="footer"><p>&copy; 2026 みほんモータース(架空の事業者)</p></footer>
-<dialog class="lightbox" aria-label="拡大表示"><img src="img/work1.svg" alt=""><p></p><button type="button" aria-label="閉じる"><span class="icon" aria-hidden="true">close</span></button></dialog>
-<script src="js/site.js" defer></script>
+<div class="fixbar"><a class="btn btn--lg" href="#contact"><span>見積もりを相談する</span><span class="icon" aria-hidden="true">arrow_forward</span></a></div>
+<dialog class="lightbox" aria-label="拡大表示"><img src="img/work1.svg" alt="" width="900" height="640"><p></p><button type="button" aria-label="閉じる"><span class="icon" aria-hidden="true">close</span></button></dialog>
+<script src="../assets/js/site.js" defer></script>
 </body>
 </html>
