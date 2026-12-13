@@ -11,12 +11,25 @@ import {
 
 /* ---------- 共通 ---------- */
 
-// 動きを減らす設定のときは、スクロール連動の変化を止めて固定値にする
-function useScrollValue(progress, input, output) {
+// 動きを減らす設定のときは、スクロール連動の変化を止めて「rest」の値に固定する。
+// rest を省くと、output の最初の値(動き出す前の、ふつうの状態)になる。
+function useScrollValue(progress, input, output, rest = output[0]) {
   const reduce = useReducedMotion()
-  const fixed = output[output.length - 1]
   const value = useTransform(progress, input, output)
-  return reduce ? fixed : value
+  return reduce ? rest : value
+}
+
+// 画面幅の判定(スマホでは星座を、指で横にめくる形にする)
+function useMedia(query) {
+  const [m, setM] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const on = () => setM(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [query])
+  return m
 }
 
 const NOTE = '見本サイトのため、実在のアプリではなく、ダウンロードはできません。'
@@ -42,19 +55,51 @@ function SampleButton({ children, variant = 'solid' }) {
 function Header() {
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
+  const reduce = useReducedMotion()
+  const [open, setOpen] = useState(false)
+  const btnRef = useRef(null)
+  const close = () => setOpen(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        btnRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+
   return (
     <header className="header">
       <a className="logo" href="#top" aria-label="NOVA トップへ">
         <span className="logo__dot" aria-hidden="true" />
         NOVA
       </a>
-      <nav aria-label="メインメニュー">
-        <a href="#features">特長</a>
-        <a href="#story">使い方</a>
-        <a href="#sky">星座</a>
-        <a className="nav__cta" href="#start">はじめる</a>
+      <a className="head-cta" href="#start">はじめる</a>
+      <button
+        ref={btnRef}
+        className="menu-btn"
+        aria-expanded={open}
+        aria-controls="site-nav"
+        onClick={() => setOpen(!open)}
+      >
+        <span className="sr-only">{open ? 'メニューを閉じる' : 'メニューを開く'}</span>
+        <i aria-hidden="true" />
+      </button>
+      <nav id="site-nav" aria-label="メインメニュー" className={open ? 'is-open' : ''}>
+        <a href="#features" onClick={close}>特長</a>
+        <a href="#story" onClick={close}>使い方</a>
+        <a href="#sky" onClick={close}>星座</a>
+        <a className="nav__cta" href="#start" onClick={close}>はじめる</a>
       </nav>
-      <motion.div className="progress" style={{ scaleX }} aria-hidden="true" />
+      <motion.div
+        className="progress"
+        style={reduce ? { scaleX: 0 } : { scaleX }}
+        aria-hidden="true"
+      />
     </header>
   )
 }
@@ -62,9 +107,9 @@ function Header() {
 /* ---------- ファーストビュー ---------- */
 
 function Orbit({ progress }) {
-  const rotate = useScrollValue(progress, [0, 1], [0, 220])
-  const rotateRev = useScrollValue(progress, [0, 1], [0, -320])
-  const scale = useScrollValue(progress, [0, 1], [1, 1.35])
+  const rotate = useScrollValue(progress, [0, 1], [0, 220], 0)
+  const rotateRev = useScrollValue(progress, [0, 1], [0, -320], 0)
+  const scale = useScrollValue(progress, [0, 1], [1, 1.35], 1)
   return (
     <motion.div className="orbit" style={{ scale }} aria-hidden="true">
       <motion.svg viewBox="0 0 400 400" style={{ rotate }}>
@@ -92,8 +137,8 @@ function Orbit({ progress }) {
 function Hero() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const textY = useScrollValue(scrollYProgress, [0, 1], [0, -90])
-  const textOpacity = useScrollValue(scrollYProgress, [0, 0.7], [1, 0])
+  const textY = useScrollValue(scrollYProgress, [0, 1], [0, -90], 0)
+  const textOpacity = useScrollValue(scrollYProgress, [0, 0.7], [1, 0], 1)
   return (
     <section className="hero" id="top" ref={ref}>
       <Stars />
@@ -185,7 +230,7 @@ function FeatureCard({ f, i }) {
       initial={reduce ? false : { opacity: 0, x: 140, y: 140, rotate: 18 }}
       whileInView={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
       viewport={{ once: true, amount: 0.35 }}
-      transition={{ type: 'spring', stiffness: 70, damping: 16, delay: i * 0.12 }}
+      transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 70, damping: 16, delay: i * 0.12 }}
     >
       <span className="card__n">{f.n}</span>
       <h3>{f.t}</h3>
@@ -223,8 +268,8 @@ function Story() {
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   const reduce = useReducedMotion()
   const bg = useTransform(p, [0, 0.5, 1], ['#3a2a5c', '#0a1030', '#4a3550'])
-  const dial = useScrollValue(p, [0, 1], [-60, 240])
-  const sun = useScrollValue(p, [0, 1], [0, 1])
+  const dial = useScrollValue(p, [0, 1], [-60, 240], 0)
+  const sun = useScrollValue(p, [0, 1], [0, 1], 0.6)
   const idx = useTransform(p, (v) => Math.min(STEPS.length - 1, Math.floor(v * STEPS.length)))
   const [active, setActive] = useState(0)
   useEffect(() => idx.on('change', setActive), [idx])
@@ -235,7 +280,9 @@ function Story() {
         <div className="wrap story__inner">
           <div className="story__copy">
             <p className="eyebrow">HOW IT WORKS</p>
-            <h2>一晩の、星空の使い方。</h2>
+            <h2>
+              一晩の、<span className="nb">星空の使い方。</span>
+            </h2>
             <ol className="steps" aria-label="使い方の3ステップ">
               {STEPS.map((s, i) => (
                 <li key={s.time} className={i === active || reduce ? 'is-on' : ''}>
@@ -253,11 +300,11 @@ function Story() {
               <span className="dial__sun" />
               <span className="dial__moon" />
               {Array.from({ length: 24 }, (_, i) => (
-                <i key={i} style={{ transform: `rotate(${i * 15}deg) translateY(-132px)` }} />
+                <i key={i} style={{ transform: `rotate(${i * 15}deg) translateY(calc(var(--r) * -1))` }} />
               ))}
             </motion.div>
             <span className="dial__pointer" />
-            <motion.span className="dial__glow" style={{ opacity: reduce ? 0.6 : sun }} />
+            <motion.span className="dial__glow" style={{ opacity: sun }} />
           </div>
         </div>
       </motion.div>
@@ -318,8 +365,9 @@ function Sky() {
     }
   }, [])
 
-  // 動きを減らす設定のときは、普通の横スクロールにする
-  const fallback = reduce
+  // 動きを減らす設定のとき、またはスマホでは、指でめくる普通の横スクロールにする
+  const narrow = useMedia('(max-width: 759px)')
+  const fallback = reduce || narrow
   return (
     <section
       className={'sky' + (fallback ? ' sky--static' : '')}
@@ -332,7 +380,10 @@ function Sky() {
           <p className="eyebrow">CONSTELLATIONS</p>
           <h2>季節ごとの、道しるべ。</h2>
         </div>
-        <div className="sky__view">
+        <div
+          className="sky__view"
+          {...(fallback ? { tabIndex: 0, role: 'region', 'aria-label': '星座の一覧(横にスクロールできます)' } : {})}
+        >
           <motion.ul className="sky__track" ref={trackRef} style={fallback ? undefined : { x }}>
             {SKY.map((s) => (
               <li className="sky__card" key={s.name} style={{ '--h': s.hue }}>
@@ -394,8 +445,8 @@ function Numbers() {
 function Finale() {
   const ref = useRef(null)
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start end', 'end end'] })
-  const rotate = useScrollValue(p, [0, 1], [-25, 0])
-  const scale = useScrollValue(p, [0, 1], [0.7, 1])
+  const rotate = useScrollValue(p, [0, 1], [-25, 0], 0)
+  const scale = useScrollValue(p, [0, 1], [0.7, 1], 1)
   return (
     <section className="finale" id="start" ref={ref}>
       <motion.div className="finale__box" style={{ rotate, scale }}>
